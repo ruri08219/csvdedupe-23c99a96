@@ -31,13 +31,13 @@ const id = given
 const text = readFileSync(given ?? `/input/${id}.in`, 'latin1');
 mkdirSync('/output', {recursive: true});
 
-const seen = new Set(), out = [];
+const seen = new Set(), out = [], n = text.length;
 let start = 0, header = true;
 // One pass: indexOf scan, latin1 keys, one lookup/row; loop end
-// at text.length drops the trailing empty line.
-while (start < text.length) {
+// at n drops the single trailing empty line.
+while (start < n) {
   let end = text.indexOf('\n', start);
-  if (end < 0) end = text.length;
+  if (end < 0) end = n;
   const row = text.slice(start, end);
   if (header) { out.push(row); header = false; }
   else {
@@ -81,7 +81,8 @@ def check_program(text):
         "if (header) { out.push(row); header = false; }",
         "const before = seen.size;",
         "if (seen.size > before) out.push(row);",
-        "while (start < text.length)",
+        "const seen = new Set(), out = [], n = text.length;",
+        "while (start < n)",
         "out.length ? out.join('\\n') + '\\n' : ''",
     )
     for guard in guards:
