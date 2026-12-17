@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fastest CSV Dedupe Sprint in Node - make.fun entry.
 
-Writes one short Node program, main.mjs (986 chars), to
+Writes one short Node program, main.mjs (998 chars), to
 /output/entry.txt. The program dedupes a CSV in a single indexOf
 scan over a latin1 string (bytes stay 1:1, so whole-line compares
 are byte-exact for any encoding): the header is emitted once and
@@ -33,8 +33,8 @@ mkdirSync('/output', {recursive: true});
 
 const seen = new Set(), out = [], n = text.length;
 let start = 0, header = true;
-// One pass: indexOf scan, latin1 keys, one lookup/row; loop end
-// at n drops the single trailing empty line.
+// One pass: indexOf scan, latin1 keys, one lookup/row. Header
+// bypasses the Set; loop end at n drops the trailing empty line.
 while (start < n) {
   let end = text.indexOf('\n', start);
   if (end < 0) end = n;
